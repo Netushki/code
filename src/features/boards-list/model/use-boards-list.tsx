@@ -1,5 +1,6 @@
 import { rqClient } from "@/shared/api/instance";
-import { useCallback, type RefCallback } from "react";
+import { keepPreviousData } from "@tanstack/react-query";
+import { useCallback, type Ref } from "react";
 type useBoardsListParams = {
   limit?: number;
   isFavorite?: boolean;
@@ -35,10 +36,11 @@ export const useBoardsList = ({
           Number(LastPageParams) < LastPage.totalPages
             ? Number(LastPageParams) + 1
             : null,
+        placeholderData: keepPreviousData,
       },
     );
 
-  const cursorRef: RefCallback<HTMLDivElement> = useCallback(
+  const cursorRef: Ref<HTMLDivElement> = useCallback(
     (eL: HTMLDivElement | null) => {
       if (!eL) return;
 
@@ -54,6 +56,7 @@ export const useBoardsList = ({
     },
     [fetchNextPage],
   );
+
   const boards = data?.pages.flatMap((page) => page.list) ?? [];
   return {
     boards,
