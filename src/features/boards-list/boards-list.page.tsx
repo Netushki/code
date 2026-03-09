@@ -1,5 +1,6 @@
 import { useDebouncedValue } from "@/shared/lib/react";
 import { Button } from "@/shared/ui/kit/button";
+import { DropdownMenuItem } from "@/shared/ui/kit/dropdown-menu";
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
 import { useBoardsFilters } from "./model/use-boards-filters";
@@ -9,6 +10,7 @@ import { useDeleteBoard } from "./model/use-delete-board";
 import { useUpdateFavorite } from "./model/use-update-favorite";
 import { BoardsFavoriteToggle } from "./ui/boards-favorite-toggle";
 import { BoardsListCard } from "./ui/boards-list-card";
+import { BoardsListItem } from "./ui/boards-list-item";
 import {
   BoardsListLayout,
   BoardsListLayoutContent,
@@ -81,23 +83,23 @@ const BoardsListPage = () => {
           mode={viewMode}
           renderList={() => {
             return boardsQuery.boards.map((board) => (
-              <BoardsListCard
+              <BoardsListItem
                 key={board.id}
                 board={board}
-                rightTopActions={
+                rightActions={
                   <BoardsFavoriteToggle
                     isFavorite={updateFavorite.isOptimisticFavorite(board)}
                     onToggle={() => updateFavorite.toggle(board)}
                   />
                 }
-                bottomActions={
-                  <Button
-                    variant="destructive"
+                menuActions={
+                  <DropdownMenuItem
+                    className="text-destructive focus:text-destructive-foreground focus:bg-destructive/10 hover:bg-destructive/10 cursor-pointer"
                     disabled={deleteBoard.getIsPending(board.id)}
                     onClick={() => deleteBoard.deleteBoard(board.id)}
                   >
                     Удалить
-                  </Button>
+                  </DropdownMenuItem>
                 }
               />
             ));
