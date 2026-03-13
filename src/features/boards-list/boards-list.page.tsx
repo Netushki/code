@@ -1,16 +1,12 @@
 import { useDebouncedValue } from "@/shared/lib/react";
 import { Button } from "@/shared/ui/kit/button";
-import { DropdownMenuItem } from "@/shared/ui/kit/dropdown-menu";
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
+import { BoardCard } from "./compose/board-card";
+import { BoardItem } from "./compose/board-item";
 import { useBoardsFilters } from "./model/use-boards-filters";
 import { useBoardsList } from "./model/use-boards-list";
 import { useCreateBoard } from "./model/use-create-board";
-import { useDeleteBoard } from "./model/use-delete-board";
-import { useUpdateFavorite } from "./model/use-update-favorite";
-import { BoardsFavoriteToggle } from "./ui/boards-favorite-toggle";
-import { BoardsListCard } from "./ui/boards-list-card";
-import { BoardsListItem } from "./ui/boards-list-item";
 import {
   BoardsListLayout,
   BoardsListLayoutContent,
@@ -29,8 +25,6 @@ const BoardsListPage = () => {
     isFavorite: boardsFilters.tabValue === "favorites" ? true : undefined,
   });
 
-  const deleteBoard = useDeleteBoard();
-  const updateFavorite = useUpdateFavorite();
   const createBoard = useCreateBoard();
   const [viewMode, setViewMode] = useState<ViewMode>("list");
 
@@ -83,48 +77,12 @@ const BoardsListPage = () => {
           mode={viewMode}
           renderList={() => {
             return boardsQuery.boards.map((board) => (
-              <BoardsListItem
-                key={board.id}
-                board={board}
-                rightActions={
-                  <BoardsFavoriteToggle
-                    isFavorite={updateFavorite.isOptimisticFavorite(board)}
-                    onToggle={() => updateFavorite.toggle(board)}
-                  />
-                }
-                menuActions={
-                  <DropdownMenuItem
-                    className="text-destructive focus:text-destructive-foreground focus:bg-destructive/10 hover:bg-destructive/10 cursor-pointer"
-                    disabled={deleteBoard.getIsPending(board.id)}
-                    onClick={() => deleteBoard.deleteBoard(board.id)}
-                  >
-                    Удалить
-                  </DropdownMenuItem>
-                }
-              />
+              <BoardItem key={board.id} board={board} />
             ));
           }}
           renderGrid={() => {
             return boardsQuery.boards.map((board) => (
-              <BoardsListCard
-                key={board.id}
-                board={board}
-                rightTopActions={
-                  <BoardsFavoriteToggle
-                    isFavorite={updateFavorite.isOptimisticFavorite(board)}
-                    onToggle={() => updateFavorite.toggle(board)}
-                  />
-                }
-                bottomActions={
-                  <Button
-                    variant="destructive"
-                    disabled={deleteBoard.getIsPending(board.id)}
-                    onClick={() => deleteBoard.deleteBoard(board.id)}
-                  >
-                    Удалить
-                  </Button>
-                }
-              />
+              <BoardCard key={board.id} board={board} />
             ));
           }}
         />

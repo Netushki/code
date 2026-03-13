@@ -1,58 +1,194 @@
-import { delay, HttpResponse } from "msw";
+import { HttpResponse } from "msw";
 import type { ApiSchemas } from "../../schema";
 import { http } from "../http";
 import { verifyTokenOrThrow } from "../session";
 
-// Генерация 1000 досок
-const generateBoards = (): ApiSchemas["Board"][] => {
-  const boardNames = [
-    "Маркетинговая кампания",
-    "Дорожная карта продукта",
-    "Система дизайна",
-    "Планирование команды",
-    "Обзор бюджета",
-    "Стратегия контента",
-    "Мозговой штурм функций",
-    "Исследование пользователей",
-    "Спринт разработки",
-    "Тестирование QA",
-    "Сроки проекта",
-    "Отзывы клиентов",
-    "Конвейер продаж",
-    "Анализ конкурентов",
-    "Руководство по бренду",
-    "План социальных сетей",
-    "Панель аналитики",
-    "Документация API",
-    "Аудит безопасности",
-    "Оптимизация производительности",
+// Функция для генерации случайной даты в пределах последних 30 дней
+function randomDate() {
+  const start = new Date();
+  start.setDate(start.getDate() - 30);
+
+  const end = new Date();
+
+  return new Date(
+    start.getTime() + Math.random() * (end.getTime() - start.getTime()),
+  ).toISOString();
+}
+
+// Функция для генерации сегодняшней даты (в течение последних 24 часов)
+function todayDate() {
+  const now = new Date();
+  const hoursAgo = Math.random() * 24;
+  now.setHours(now.getHours() - hoursAgo);
+  return now.toISOString();
+}
+
+// Функция для генерации вчерашней даты (24-48 часов назад)
+function yesterdayDate() {
+  const now = new Date();
+  const hoursAgo = 24 + Math.random() * 24;
+  now.setHours(now.getHours() - hoursAgo);
+  return now.toISOString();
+}
+
+// Функция для генерации даты "прошлый месяц" (2-30 дней назад)
+function lastMonthDate() {
+  const now = new Date();
+  const daysAgo = 2 + Math.random() * 28;
+  now.setDate(now.getDate() - daysAgo);
+  return now.toISOString();
+}
+
+// Функция для генерации даты "другое" (более 30 дней назад)
+function otherDate() {
+  const now = new Date();
+  const daysAgo = 31 + Math.random() * 1000; // от 31 дня до ~3 лет
+  now.setDate(now.getDate() - daysAgo);
+  return now.toISOString();
+}
+
+// Функция для генерации случайного названия доски
+function generateBoardName() {
+  const adjectives = [
+    "Стратегический",
+    "Креативный",
+    "Инновационный",
+    "Годовой",
+    "Квартальный",
+    "Важный",
+    "Срочный",
+    "Ключевой",
+    "Долгосрочный",
+    "Оперативный",
+    "Тактический",
+    "Аналитический",
+    "Исследовательский",
   ];
 
-  const boards: ApiSchemas["Board"][] = [];
-  for (let i = 1; i <= 1000; i++) {
-    const baseNameIndex = (i - 1) % boardNames.length;
-    const baseName = boardNames[baseNameIndex];
-    const suffix = Math.floor((i - 1) / boardNames.length) + 1;
+  const nouns = [
+    "План",
+    "Проект",
+    "Дизайн",
+    "Отчет",
+    "Анализ",
+    "Концепт",
+    "Процесс",
+    "Прототип",
+    "Обзор",
+    "Презентация",
+    "Маркетинг",
+    "Разработка",
+    "Бюджет",
+    "Исследование",
+    "Запуск",
+    "Совещание",
+  ];
 
-    boards.push({
-      id: `board-${i}`,
-      name: suffix === 1 ? baseName : `${baseName} ${suffix}`,
-      createdAt: new Date(
-        Date.now() - Math.random() * 90 * 24 * 60 * 60 * 1000,
-      ).toISOString(),
-      updatedAt: new Date(
-        Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000,
-      ).toISOString(),
-      lastOpenedAt: new Date(
-        Date.now() - Math.random() * 7 * 24 * 60 * 60 * 1000,
-      ).toISOString(),
-      isFavorite: Math.random() > 0.8,
+  const themes = [
+    "Продукта",
+    "Команды",
+    "Компании",
+    "Кампании",
+    "Стратегии",
+    "Рынка",
+    "Бренда",
+    "Бизнеса",
+    "Проекта",
+    "Квартала",
+    "Года",
+    "Пользователя",
+    "Клиента",
+  ];
+
+  const randomAdjective =
+    adjectives[Math.floor(Math.random() * adjectives.length)];
+  const randomNoun = nouns[Math.floor(Math.random() * nouns.length)];
+  const randomTheme = themes[Math.floor(Math.random() * themes.length)];
+
+  return `${randomAdjective} ${randomNoun} ${randomTheme}`;
+}
+
+// Генерация 1000 случайных досок
+function generateRandomBoards(count: number): ApiSchemas["Board"][] {
+  const result: ApiSchemas["Board"][] = [];
+
+  // Сегодня: от 2 до 20 досок (рандомно)
+  const todayCount = Math.floor(Math.random() * 19) + 2;
+
+  for (let i = 0; i < todayCount; i++) {
+    const createdAt = randomDate();
+    const updatedAt = randomDate();
+    const lastOpenedAt = todayDate();
+
+    result.push({
+      id: crypto.randomUUID(),
+      name: generateBoardName(),
+      createdAt,
+      updatedAt,
+      lastOpenedAt,
+      isFavorite: Math.random() > 0.7,
     });
   }
-  return boards;
-};
 
-const boards = generateBoards();
+  // Вчера: от 10 до 40 досок (рандомно)
+  const yesterdayCount = Math.floor(Math.random() * 31) + 10;
+
+  for (let i = 0; i < yesterdayCount; i++) {
+    const createdAt = randomDate();
+    const updatedAt = randomDate();
+    const lastOpenedAt = yesterdayDate();
+
+    result.push({
+      id: crypto.randomUUID(),
+      name: generateBoardName(),
+      createdAt,
+      updatedAt,
+      lastOpenedAt,
+      isFavorite: Math.random() > 0.7,
+    });
+  }
+
+  // Прошлый месяц: от 100 до 200 досок (рандомно)
+  const lastMonthCount = Math.floor(Math.random() * 101) + 100;
+
+  for (let i = 0; i < lastMonthCount; i++) {
+    const createdAt = randomDate();
+    const updatedAt = randomDate();
+    const lastOpenedAt = lastMonthDate();
+
+    result.push({
+      id: crypto.randomUUID(),
+      name: generateBoardName(),
+      createdAt,
+      updatedAt,
+      lastOpenedAt,
+      isFavorite: Math.random() > 0.7,
+    });
+  }
+
+  // Другое: остальные до 1000
+  const otherCount = count - todayCount - yesterdayCount - lastMonthCount;
+
+  for (let i = 0; i < otherCount; i++) {
+    const createdAt = randomDate();
+    const updatedAt = randomDate();
+    const lastOpenedAt = otherDate();
+
+    result.push({
+      id: crypto.randomUUID(),
+      name: generateBoardName(),
+      createdAt,
+      updatedAt,
+      lastOpenedAt,
+      isFavorite: Math.random() > 0.7,
+    });
+  }
+
+  return result;
+}
+
+// Создаем 1000 случайных досок
+const boards: ApiSchemas["Board"][] = generateRandomBoards(1000);
 
 export const boardsHandlers = [
   http.get("/boards", async (ctx) => {
@@ -67,31 +203,36 @@ export const boardsHandlers = [
 
     let filteredBoards = [...boards];
 
-    // фильтрация по поиску
+    // Фильтрация по поиску
     if (search) {
       filteredBoards = filteredBoards.filter((board) =>
         board.name.toLowerCase().includes(search.toLowerCase()),
       );
     }
 
-    // фильтрация по избранному
-    if (isFavorite === "true") {
-      filteredBoards = filteredBoards.filter((board) => board.isFavorite);
-    } else if (isFavorite === "false") {
-      filteredBoards = filteredBoards.filter((board) => !board.isFavorite);
+    // Фильтрация по избранному
+    if (isFavorite !== null) {
+      const isFav = isFavorite === "true";
+      filteredBoards = filteredBoards.filter(
+        (board) => board.isFavorite === isFav,
+      );
     }
 
-    // сортировка
-    if (sort === "name") {
-      filteredBoards.sort((a, b) => a.name.localeCompare(b.name));
-    } else if (sort === "createdAt") {
-      filteredBoards.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
-    } else if (sort === "updatedAt") {
-      filteredBoards.sort((a, b) => a.updatedAt.localeCompare(b.updatedAt));
-    } else if (sort === "lastOpenedAt") {
-      filteredBoards.sort((a, b) =>
-        a.lastOpenedAt.localeCompare(b.lastOpenedAt),
-      );
+    // Сортировка
+    if (sort) {
+      filteredBoards.sort((a, b) => {
+        if (sort === "name") {
+          return a.name.localeCompare(b.name);
+        } else {
+          // Для дат (createdAt, updatedAt, lastOpenedAt)
+          return (
+            new Date(
+              b[sort as keyof ApiSchemas["Board"]].toString(),
+            ).getTime() -
+            new Date(a[sort as keyof ApiSchemas["Board"]].toString()).getTime()
+          );
+        }
+      });
     }
 
     const total = filteredBoards.length;
@@ -110,13 +251,16 @@ export const boardsHandlers = [
   http.get("/boards/{boardId}", async ({ params, request }) => {
     await verifyTokenOrThrow(request);
     const { boardId } = params;
-    const board = boards.find((b) => b.id === boardId);
+    const board = boards.find((board) => board.id === boardId);
+
     if (!board) {
       return HttpResponse.json(
         { message: "Board not found", code: "NOT_FOUND" },
         { status: 404 },
       );
     }
+
+    // Обновляем lastOpenedAt при просмотре доски
     board.lastOpenedAt = new Date().toISOString();
     return HttpResponse.json(board);
   }),
@@ -127,7 +271,7 @@ export const boardsHandlers = [
     const now = new Date().toISOString();
     const board: ApiSchemas["Board"] = {
       id: crypto.randomUUID(),
-      name: "Новая доска",
+      name: "New Board",
       createdAt: now,
       updatedAt: now,
       lastOpenedAt: now,
@@ -138,10 +282,10 @@ export const boardsHandlers = [
     return HttpResponse.json(board, { status: 201 });
   }),
 
-  http.put("/boards/{boardId}/rename", async ({ params, request }) => {
+  http.put("/boards/{boardId}/favorite", async ({ params, request }) => {
     await verifyTokenOrThrow(request);
     const { boardId } = params;
-    const board = boards.find((b) => b.id === boardId);
+    const board = boards.find((board) => board.id === boardId);
 
     if (!board) {
       return HttpResponse.json(
@@ -150,19 +294,17 @@ export const boardsHandlers = [
       );
     }
 
-    const data = await request.json();
-    if ("name" in data) {
-      board.name = data.name;
-    }
+    const data = (await request.json()) as { isFavorite: boolean };
+    board.isFavorite = data.isFavorite;
     board.updatedAt = new Date().toISOString();
 
     return HttpResponse.json(board, { status: 201 });
   }),
 
-  http.put("/boards/{boardId}/favorite", async ({ params, request }) => {
+  http.put("/boards/{boardId}/rename", async ({ params, request }) => {
     await verifyTokenOrThrow(request);
     const { boardId } = params;
-    const board = boards.find((b) => b.id === boardId);
+    const board = boards.find((board) => board.id === boardId);
 
     if (!board) {
       return HttpResponse.json(
@@ -171,10 +313,8 @@ export const boardsHandlers = [
       );
     }
 
-    const data = await request.json();
-    if ("isFavorite" in data) {
-      board.isFavorite = data.isFavorite;
-    }
+    const data = (await request.json()) as ApiSchemas["RenameBoard"];
+    board.name = data.name;
     board.updatedAt = new Date().toISOString();
 
     return HttpResponse.json(board, { status: 201 });
@@ -184,13 +324,14 @@ export const boardsHandlers = [
     await verifyTokenOrThrow(request);
     const { boardId } = params;
     const index = boards.findIndex((board) => board.id === boardId);
-    await delay(1000);
+
     if (index === -1) {
       return HttpResponse.json(
         { message: "Board not found", code: "NOT_FOUND" },
         { status: 404 },
       );
     }
+
     boards.splice(index, 1);
     return new HttpResponse(null, { status: 204 });
   }),

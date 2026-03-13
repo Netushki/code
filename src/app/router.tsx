@@ -1,10 +1,10 @@
-import { ROUTES } from "../shared/model/routes";
-import { createBrowserRouter, redirect } from "react-router-dom";
-import { App } from "./app";
-import { Providers } from "./providers";
-import { ProtectedRoute } from "./protected-route";
 import { AppHeader } from "@/features/header";
+import { createBrowserRouter, redirect } from "react-router-dom";
+import { ROUTES } from "../shared/model/routes";
+import { App } from "./app";
 import { protectedLoader } from "./protected-loader";
+import { ProtectedRoute } from "./protected-route";
+import { Providers } from "./providers";
 
 export const router = createBrowserRouter([
   {
@@ -25,7 +25,7 @@ export const router = createBrowserRouter([
         children: [
           {
             path: ROUTES.BOARDS,
-            lazy: () => import("@/features/boards-list/boards-list.page"),
+            lazy: () => import("@/features/boards-list/boards-list-recent"),
           },
           {
             path: ROUTES.BOARD,

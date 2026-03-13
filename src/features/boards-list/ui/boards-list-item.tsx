@@ -1,11 +1,5 @@
 import { ROUTES } from "@/shared/model/routes";
 import { Button } from "@/shared/ui/kit/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-} from "@/shared/ui/kit/dropdown-menu";
-import { MoreHorizontalIcon } from "lucide-react";
 import { Link, href } from "react-router-dom";
 
 interface BoardsListItemProps {
@@ -16,14 +10,9 @@ interface BoardsListItemProps {
     lastOpenedAt: string;
   };
   rightActions?: React.ReactNode;
-  menuActions?: React.ReactNode;
 }
 
-export function BoardsListItem({
-  board,
-  rightActions,
-  menuActions,
-}: BoardsListItemProps) {
+export function BoardsListItem({ board, rightActions }: BoardsListItemProps) {
   return (
     <div className="flex items-center gap-4 p-4 border-b last:border-b-0">
       <div className="flex-grow min-w-0">
@@ -48,19 +37,7 @@ export function BoardsListItem({
         </div>
       </div>
 
-      <div className="flex items-center gap-2">
-        {rightActions}
-        {menuActions && (
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon">
-                <MoreHorizontalIcon className="h-4 w-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">{menuActions}</DropdownMenuContent>
-          </DropdownMenu>
-        )}
-      </div>
+      <div className="flex items-center gap-2">{rightActions}</div>
     </div>
   );
 }
