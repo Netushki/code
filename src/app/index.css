@@ -123,3 +123,18 @@
     @apply bg-background text-foreground;
   }
 }
+
+@keyframes fly-out {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0) translate(var(--tx), var(--ty));
+  }
+}
+
+.animate-fly-out {
+  animation: fly-out 0.6s ease-out forwards;
+}

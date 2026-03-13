@@ -7,10 +7,22 @@ export const useRenameBoard = () => {
     "put",
     "/boards/{boardId}/rename",
     {
-      onSettled: async () => {
+      onSettled: async (_data, _error, variables) => {
+        const boardId = variables?.params?.path?.boardId;
+
+        // Инвалидируем список досок
         await queryClient.invalidateQueries(
           rqClient.queryOptions("get", "/boards"),
         );
+
+        // Инвалидируем конкретную доску
+        if (boardId) {
+          await queryClient.invalidateQueries(
+            rqClient.queryOptions("get", "/boards/{boardId}", {
+              params: { path: { boardId } },
+            }),
+          );
+        }
       },
     },
   );

@@ -14,7 +14,7 @@ interface BoardsListItemProps {
 
 export function BoardsListItem({ board, rightActions }: BoardsListItemProps) {
   return (
-    <div className="flex items-center gap-4 p-4 border-b last:border-b-0">
+    <div className="flex items-center gap-4 p-4 border-b last:border-b-0 hover:bg-accent/50 transition-colors duration-200">
       <div className="flex-grow min-w-0">
         <Button
           asChild
@@ -22,7 +22,7 @@ export function BoardsListItem({ board, rightActions }: BoardsListItemProps) {
           className="text-left justify-start h-auto p-0"
         >
           <Link to={href(ROUTES.BOARD, { boardId: board.id })}>
-            <span className="text-lg font-medium truncate block">
+            <span className="text-lg font-medium truncate block hover:text-primary transition-colors">
               {board.name}
             </span>
           </Link>

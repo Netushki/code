@@ -13,10 +13,16 @@ export const ViewModeToggle = ({
   return (
     <Tabs defaultValue={value} onValueChange={(e) => onChange(e as ViewMode)}>
       <TabsList>
-        <TabsTrigger value="list">
+        <TabsTrigger
+          value="list"
+          className="hover:scale-110 transition-transform duration-200"
+        >
           <ListIcon />
         </TabsTrigger>
-        <TabsTrigger value="cards">
+        <TabsTrigger
+          value="cards"
+          className="hover:scale-110 transition-transform duration-200"
+        >
           <ImagesIcon />
         </TabsTrigger>
       </TabsList>

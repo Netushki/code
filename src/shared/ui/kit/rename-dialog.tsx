@@ -26,9 +26,12 @@ export function RenameBoardDialog({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center">
-      <div className="fixed inset-0 bg-black/50" onClick={onCancel} />
-      <div className="relative bg-card p-6 rounded-lg shadow-lg max-w-md w-full mx-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center animate-in fade-in duration-200">
+      <div
+        className="fixed inset-0 bg-black/50 animate-in fade-in duration-200"
+        onClick={onCancel}
+      />
+      <div className="relative bg-card p-6 rounded-lg shadow-lg max-w-md w-full mx-4 animate-in zoom-in-95 duration-200">
         <h2 className="text-lg font-semibold mb-2">Переименовать доску</h2>
         <input
           type="text"
@@ -40,7 +43,7 @@ export function RenameBoardDialog({
             }
           }}
           placeholder="Введите новое название"
-          className="w-full px-3 py-2 border border-border rounded-md mb-6 focus:outline-none focus:ring-2 focus:ring-primary"
+          className="w-full px-3 py-2 border border-border rounded-md mb-6 focus:outline-none focus:ring-2 focus:ring-primary transition-all focus:scale-105"
           autoFocus
         />
         <div className="flex justify-end gap-3">

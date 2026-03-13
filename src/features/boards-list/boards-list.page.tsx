@@ -40,6 +40,7 @@ const BoardsListPage = () => {
             <Button
               disabled={createBoard.isPending}
               onClick={() => createBoard.createBoard()}
+              className="hover:scale-105 transition-transform duration-200 active:scale-95"
             >
               <PlusIcon />
               Создать доску

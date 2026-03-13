@@ -20,7 +20,7 @@ export const BoardsListCard = ({
   bottomActions,
 }: BoardsListCardProps) => {
   return (
-    <Card className="relative">
+    <Card className="relative hover:scale-105 transition-transform duration-300">
       <div className="absolute top-2 right-2">{rightTopActions}</div>
       <CardHeader>
         <div className="flex flex-col gap-2">
