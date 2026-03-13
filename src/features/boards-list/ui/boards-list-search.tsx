@@ -13,7 +13,7 @@ export const BoardsListSearch: React.FC<BoardsListSearchProps> = ({
   return (
     <Input
       id="search"
-      placeholder="Введите название доски..."
+      placeholder="Введите название доски"
       value={value}
       onChange={(e) => onChange(e.target.value)}
       className="w-full"

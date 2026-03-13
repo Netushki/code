@@ -5,6 +5,8 @@ export const ROUTES = {
   LOGIN: "/login",
   REGISTER: "/register",
   BOARDS: "/boards",
+  RECENT_BOARDS: "/boards/recent",
+  FAVORITE_BOARDS: "/boards/favorite",
   BOARD: "/boards/:boardId",
 } as const;
 

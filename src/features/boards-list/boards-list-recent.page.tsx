@@ -10,6 +10,7 @@ import {
   BoardsListLayoutHeader,
 } from "./ui/boards-list-layout";
 import { type ViewMode, ViewModeToggle } from "./ui/view-mode-toggle";
+import { BoardsSidebar } from "./ui/boards-sidebar";
 
 const BoardsListPage = () => {
   const boardsQuery = useBoardsList({
@@ -25,6 +26,7 @@ const BoardsListPage = () => {
   if (boardsQuery.isPending) {
     return (
       <BoardsListLayout
+        sidebar={<BoardsSidebar />}
         header={
           <BoardsListLayoutHeader
             title="Последние доски"
@@ -37,7 +39,7 @@ const BoardsListPage = () => {
             }
           />
         }
-        List={<div className="text-center py-10">Загрузка...</div>}
+        list={<div className="text-center py-10">Загрузка...</div>}
       />
     );
   }
@@ -45,6 +47,7 @@ const BoardsListPage = () => {
   if (boardsQuery.boards.length === 0) {
     return (
       <BoardsListLayout
+        sidebar={<BoardsSidebar />}
         header={
           <BoardsListLayoutHeader
             title="Последние доски"
@@ -57,13 +60,14 @@ const BoardsListPage = () => {
             }
           />
         }
-        List={<div className="text-center py-10">Доски не найдены</div>}
+        list={<div className="text-center py-10">Доски не найдены</div>}
       />
     );
   }
 
   return (
     <BoardsListLayout
+      sidebar={<BoardsSidebar />}
       header={
         <BoardsListLayoutHeader
           title="Последние доски"
@@ -76,7 +80,7 @@ const BoardsListPage = () => {
           }
         />
       }
-      List={
+      list={
         <BoardsListLayoutContent
           isEmpty={boardsQuery.boards?.length === 0}
           isPending={boardsQuery.isPending}

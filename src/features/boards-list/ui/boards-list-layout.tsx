@@ -5,17 +5,22 @@ import type { ViewMode } from "./view-mode-toggle";
 export const BoardsListLayout = ({
   header,
   filters,
-  List,
+  list,
+  sidebar,
 }: {
   header: React.ReactNode;
   filters?: React.ReactNode;
-  List: React.ReactNode;
+  list: React.ReactNode;
+  sidebar?: React.ReactNode;
 }) => {
   return (
-    <div className="container mx-auto p-4">
-      {header}
-      {filters}
-      {List}
+    <div className="flex">
+      {sidebar && <div className="shrink-0">{sidebar}</div>}
+      <div className="flex-1 container mx-auto p-4">
+        {header}
+        {filters}
+        {list}
+      </div>
     </div>
   );
 };

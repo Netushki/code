@@ -18,7 +18,7 @@ export function AppHeader() {
             variant="outline"
             size="sm"
             onClick={() => logout()}
-            className="hover:bg-destructive/10"
+            className="hover:bg-destructive/10 cursor-pointer"
           >
             Выйти
           </Button>

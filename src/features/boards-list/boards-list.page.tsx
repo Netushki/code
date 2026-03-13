@@ -15,6 +15,7 @@ import {
 } from "./ui/boards-list-layout";
 import { BoardsListSearch } from "./ui/boards-list-search";
 import { BoardsListSort } from "./ui/boards-list-sort";
+import { BoardsSidebar } from "./ui/boards-sidebar";
 import { type ViewMode, ViewModeToggle } from "./ui/view-mode-toggle";
 
 const BoardsListPage = () => {
@@ -30,6 +31,7 @@ const BoardsListPage = () => {
 
   return (
     <BoardsListLayout
+      sidebar={<BoardsSidebar />}
       header={
         <BoardsListLayoutHeader
           title="Доски"
@@ -67,7 +69,7 @@ const BoardsListPage = () => {
           }
         />
       }
-      List={
+      list={
         <BoardsListLayoutContent
           isEmpty={boardsQuery.boards?.length === 0}
           isPending={boardsQuery.isPending}

@@ -13,7 +13,7 @@ export const BoardsFavoriteToggle = ({
   return (
     <button
       onClick={onToggle}
-      className="flex items-center justify-center text-gray-500 hover:text-yellow-500 transition-colors"
+      className="flex items-center justify-center text-gray-500 hover:text-yellow-500 transition-colors cursor-pointer"
     >
       <Star
         className={cn(
